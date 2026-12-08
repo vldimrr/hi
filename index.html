@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lol</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Arial", sans-serif;
+            background: linear-gradient(135deg, #ffe0ec, #f8c8dc, #e8d5ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 45px 30px;
+            border-radius: 30px;
+            text-align: center;
+            width: 90%;
+            max-width: 380px;
+            box-shadow: 0 15px 40px rgba(210, 100, 150, 0.2);
+            border: 2px solid white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .emoji {
+            font-size: 65px;
+            margin-bottom: 20px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        h1 {
+            color: #d65b91;
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #a56b8a;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            border: none;
+            padding: 13px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .yes {
+            background: #ff85ad;
+            color: white;
+            box-shadow: 0 5px 12px rgba(255, 133, 173, 0.3);
+        }
+
+        .yes:hover {
+            background: #ff6399;
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .no {
+            background: #f4e5f5;
+            color: #b17cae;
+        }
+
+        .no:hover {
+            background: #ead1ed;
+            transform: translateY(-3px);
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #fff0f6;
+            border-radius: 20px;
+            animation: appear 0.4s ease;
+        }
+
+        .result h2 {
+            color: #e75480;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .result p {
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            animation: rise linear forwards;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes rise {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <div class="emoji" id="mainEmoji">💌</div>
+
+        <h1 id="title">wanna know a secret?</h1>
+
+        <p id="subtitle">may kailangan akong sabihin sayo...</p>
+
+        <div class="buttons" id="buttons">
+            <button class="yes" onclick="sayYes()">YES 💗</button>
+            <button class="no" onclick="sayNo()">NO 🙈</button>
+        </div>
+
+        <div class="result" id="result">
+            <h2 id="resultTitle"></h2>
+            <p id="resultText"></p>
+        </div>
+    </div>
+
+    <script>
+        function sayYes() {
+            document.getElementById("mainEmoji").textContent = "💗";
+            document.getElementById("title").textContent = "cool sikret";
+            document.getElementById("subtitle").textContent = "don't tell anyone";
+
+            document.getElementById("resultTitle").textContent = "Hi, Leila!";
+            document.getElementById("resultText").textContent =
+                "u cute :)";
+
+            document.getElementById("buttons").style.display = "none";
+            document.getElementById("result").style.display = "block";
+
+            for (let i = 0; i < 30; i++) {
+                createHeart();
+            }
+        }
+
+        function sayNo() {
+            document.getElementById("mainEmoji").textContent = "";
+            document.getElementById("title").textContent = "bruh";
+            document.getElementById("subtitle").textContent = "";
+
+            document.getElementById("resultTitle").textContent = "ok";
+            document.getElementById("resultText").textContent =
+                "edi secret parin";
+
+            document.getElementById("buttons").style.display = "none";
+            document.getElementById("result").style.display = "block";
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+
+            const emojis = ["💗", "💕", "💖", "🌸", "💘"];
+            heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (15 + Math.random() * 25) + "px";
+            heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 7000);
+        }
+    </script>
+
+</body>
+</html>
